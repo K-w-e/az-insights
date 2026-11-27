@@ -1,0 +1,25 @@
+[package]
+name = "az-insights"
+version = "0.1.0"
+edition = "2024"
+description = "Terminal UI for browsing Azure Application Insights logs using your local Azure CLI login"
+
+[[bin]]
+name = "az-insights"
+path = "src/main.rs"
+
+[dependencies]
+ratatui = "0.29"
+crossterm = { version = "0.28", features = ["event-stream"] }
+futures = "0.3"
+tokio = { version = "1.41", features = ["full"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+anyhow = "1.0"
+base64 = "0.22"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+
+[profile.release]
+lto = true
+strip = true
